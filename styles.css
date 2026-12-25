@@ -1,0 +1,78 @@
+/* Colours: each light-dark() pair is (day, night). */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#210d25);--ink:light-dark(#351235,#ffe9dd);
+  --sky1:light-dark(#ff9a76,#210d25);--sky2:light-dark(#ffd3b0,#8a3a58);
+  --sun:light-dark(#ffe45c,#ffeeb0);--hill1:light-dark(#e87f78,#5c2850);
+  --sea1:light-dark(#f7a98d,#6d3358);--sea2:light-dark(#2f8c9a,#174f60);
+  --hill2:light-dark(#a8486a,#451d43);--hill3:light-dark(#6d2a55,#321335);
+  --desk:light-dark(#431a42,#150718);--edge:light-dark(#7a3350,#4a2047);--shade:light-dark(#2c0e2d,#0b030d);
+  --paper:light-dark(#fff6ea,#f3dccb);--pot:#e4573d;--leaf:light-dark(#1f7a5c,#1c6650);
+  --plum:light-dark(#351235,#120515);--metal:light-dark(#e9d3cd,#a98a98);--ink2:#7a3350;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.name,.mail,svg text{font-family:"Familjen Grotesk",system-ui,sans-serif}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5vw,52px);max-width:13em}
+h2{font-size:clamp(32px,4vw,46px)}
+p{margin:0;max-width:34em}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:16px;top:-80px;z-index:3;padding:12px 16px;background:var(--bg)}
+.skip:focus{top:12px}
+
+.band,header,.intro{padding-inline:max(5vw,16px,(100vw - 1240px)/2)}
+.band{padding-block:clamp(48px,7vw,96px)}
+
+.hero{position:relative;height:clamp(660px,92vh,860px);overflow:hidden;background:var(--sky1)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+header,.intro{position:relative}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+header a:hover{text-decoration:underline}
+.name{font-size:21px;font-weight:700}
+nav{display:flex;gap:clamp(14px,3vw,32px)}
+.intro{padding-top:clamp(16px,5vh,56px)}
+.intro p{font-size:18px;max-width:27em;margin-block:16px 22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:#351235;color:#fff6ea;font:600 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#6d2a55}
+
+.head{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:end;padding-block:clamp(40px,5vw,64px)}
+.note{font-size:15px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+article:nth-of-type(even)>svg{order:-1}
+article>svg{width:100%;height:auto}
+article h3{font-size:clamp(32px,4.4vw,52px)}
+article p{font-size:18px;margin-block:16px 24px}
+.sea{background:#0b4a57;color:#f2fbfa}
+.sun{background:#ffd84d;color:#351235}
+.plum{background:#431a42;color:#ffe9dd}
+dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 16px;margin:0 0 20px}
+dt{font-weight:600}dd{margin:0}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.link:hover{text-decoration-thickness:3px}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(28px,6vw,96px)}
+.about p{margin-top:20px}
+.about h3{font-size:24px;padding-block:10px 18px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:6em minmax(0,1fr);gap:16px;padding-block:14px;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+
+.contact{background:#ff9a76;color:#351235}
+.contact p{margin-top:16px}
+.mail{display:inline-block;margin-block:24px;font-size:clamp(28px,6vw,68px);font-weight:700;line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+#status{min-height:1.6em}
+footer.band{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding-block:20px;background:#351235;color:#ffe9dd}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:680px){
+  .sunset{transform:translate(215px,70px)}
+  article,.about{grid-template-columns:minmax(0,1fr)}
+  article:nth-of-type(even)>svg{order:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
